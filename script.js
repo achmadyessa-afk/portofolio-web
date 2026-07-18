@@ -75,6 +75,35 @@ window.addEventListener('load', drawNetworkLines);
 window.addEventListener('resize', drawNetworkLines);
 themeToggle.addEventListener('click', () => setTimeout(drawNetworkLines, 50));
 
+// ============ MINION EASTER EGG ============
+const minionEgg = document.getElementById('minion-egg');
+const minionImg = document.getElementById('minion-img');
+const minionBubble = document.getElementById('minion-bubble');
+
+const minionMessages = [
+  'yeay diklik! 🥰',
+  'semangat ngoding! 💪',
+  'project di atas keren lho 👆',
+  'banana? 🍌'
+];
+
+let minionTimeout;
+
+if (minionEgg) {
+  minionEgg.addEventListener('click', () => {
+    clearTimeout(minionTimeout);
+
+    minionEgg.classList.add('excited');
+    minionImg.src = 'assets/minion-wave.png';
+    minionBubble.textContent = minionMessages[Math.floor(Math.random() * minionMessages.length)];
+
+    minionTimeout = setTimeout(() => {
+      minionEgg.classList.remove('excited');
+      minionImg.src = 'assets/minion-peek.png';
+    }, 1800);
+  });
+}
+
 // ============ CLICK ANIMATION ON PROJECT CARDS ============
 cards.forEach(card => {
   card.addEventListener('click', () => {
